@@ -32,3 +32,8 @@ artifacts/extratrees_backup.pkl
 # Requirements 
 requirements-lock.txt
 
+#tests
+.coverage
+htmlcov/
+.pytest_cache/
+

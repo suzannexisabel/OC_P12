@@ -24,8 +24,22 @@ jobs:
       - name: Install test dependencies
         run: pip install -r tests/requirements.txt
 
-      - name: Run tests
-        run: python -m pytest tests/ -v
+      - name: Run tests with coverage
+        run: | 
+          python -m pytest tests/ -v
+            --cov=api \
+            --cov=frontend \
+            --cov-report=term-missing \
+            --cov-report=html \
+            --covfail-under=90
+            
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: htmlcov/
+          retention-days: 7
 
   docker-build:
     name: Build Docker images
