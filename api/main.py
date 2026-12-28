@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import json
+
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -19,6 +21,16 @@ MODEL_PATH = (
 )
 
 pipeline = joblib.load(MODEL_PATH)
+
+# Load training statistics
+METADATA_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "artifacts"
+    / "training_metadata.json"
+)
+
+with open(METADATA_PATH, encoding="utf-8") as f:
+    TRAINING_STATS = json.load(f)
 
 # Model metadata
 FEATURES = pipeline.feature_names_in_.tolist()
@@ -53,7 +65,8 @@ def metadata():
         "areas": AREAS,
         "items": ITEMS,
         "target": "Yield_tons_per_hectare",
-        "unit": "t/ha"
+        "unit": "t/ha",
+        "training_stats": TRAINING_STATS
     }
 
 @app.post("/predict", response_model=PredictOutput)

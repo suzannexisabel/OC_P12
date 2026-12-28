@@ -12,6 +12,7 @@ COPY api/ ./api/
 
 # Copy trained pipeline
 COPY artifacts/extratrees_final_pipeline.pkl ./artifacts/
+COPY artifacts/training_metadata.json ./artifacts/
 
 # Expose API port
 EXPOSE 8000
