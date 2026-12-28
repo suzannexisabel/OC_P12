@@ -42,7 +42,7 @@ jobs:
           retention-days: 7
 
   docker-build:
-    name: Build Docker images
+    name: Build and test Docker images
     runs-on: ubuntu-latest
     needs: tests
 
@@ -61,7 +61,7 @@ jobs:
 
       - name: Check Streamlit health
         run: |
-          curl --fail --retry 10 --retry-delay 3 --retry-connrefused \
+          curl --fail --retry 10 --retry-delay 3 --retry-all-errors \
             http://localhost:8501/_stcore/health
 
       - name: Display logs on failure
