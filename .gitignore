@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# MLflow
+mlartifacts/
+mlruns/
+mlflow.db
+
+# Data
+data/
+Notebook ACP/
+
+# Optimization artifacts
+artifacts/extratrees_optuna_study.pkl
+artifacts/extratrees_backup.pkl
+
+# Requirements 
+requirements-lock.txt
+
